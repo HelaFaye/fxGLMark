@@ -12,9 +12,9 @@ find_package(LibProf 2.4 REQUIRED)
 
 add_compile_options(${CPPFLAGS} ${CFLAGS} -Wall -Wextra -Os -std=c++20 -fno-freestanding)
 
-# Build the reusable graphics library as a separate target.
+# Build fxOGL (the external/fxOGL submodule) as a separate target.
 add_subdirectory(
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/fxOGL
+    ${CMAKE_CURRENT_SOURCE_DIR}/external/fxOGL/lib/fxOGL
     ${CMAKE_CURRENT_BINARY_DIR}/fxOGL
 )
 
@@ -44,7 +44,7 @@ add_executable(fxglmark ${APP_SOURCES} ${ASSETS} ${ASSETS_${FXSDK_PLATFORM}})
 target_compile_options(fxglmark PRIVATE -Wall -Wextra -Os)
 target_include_directories(fxglmark PRIVATE
     src
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/fxOGL/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/external/fxOGL/lib/fxOGL/src
 )
 target_link_libraries(fxglmark PRIVATE
     fxOGL::fxOGL

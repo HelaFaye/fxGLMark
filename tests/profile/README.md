@@ -23,9 +23,9 @@ When a rendering change is intended, regenerate the file and commit it with
 the change:
 
 ```sh
-cmake -S apps/fxGLMark/tests/host -B /tmp/fxogl-host-tests
+cmake -S tests/host -B /tmp/fxogl-host-tests
 cmake --build /tmp/fxogl-host-tests --parallel 2
-/tmp/fxogl-host-tests/fxglmark_scenes --write apps/fxGLMark/tests/profile/golden_frames.txt
+/tmp/fxogl-host-tests/fxglmark_scenes --write tests/profile/golden_frames.txt
 ```
 
 `fxglmark_scenes <scene> [frames]` prints the per-frame hashes of a single
@@ -52,11 +52,11 @@ soft-float frames against `golden_frames.txt`.
 
 ```sh
 sudo apt-get install gcc-multilib g++-multilib valgrind
-apps/fxGLMark/tests/profile/profile.sh /tmp/fxogl-profile-before
+tests/profile/profile.sh /tmp/fxogl-profile-before
 # ... change fxOGL ...
-apps/fxGLMark/tests/profile/profile.sh /tmp/fxogl-profile-after /tmp/fxogl-profile-before/costs.txt
+tests/profile/profile.sh /tmp/fxogl-profile-after /tmp/fxogl-profile-before/costs.txt
 callgrind_annotate --inclusive=yes /tmp/fxogl-profile-after/callgrind.build_use-vbo_true
-python3 apps/fxGLMark/tests/profile/callgrind_calls.py \
+python3 tests/profile/callgrind_calls.py \
     /tmp/fxogl-profile-after/callgrind.build_use-vbo_true '__[a-z]+sf[0-9]$'
 ```
 

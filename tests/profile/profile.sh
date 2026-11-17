@@ -10,7 +10,8 @@
 # scene. Requires gcc/g++ multilib (-m32) and valgrind.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../../../.." && pwd)
+ROOT=$(cd "$HERE/../.." && pwd)
+FXOGL=$ROOT/external/fxOGL/lib/fxOGL
 [ $# -ge 1 ] || { echo "usage: $0 <build-dir> [baseline-costs.txt]" >&2; exit 2; }
 OUT=$1
 BASELINE=${2:-}
@@ -23,14 +24,14 @@ gcc -m32 "$OUT/probe.c" -o "$OUT/probe" 2>/dev/null ||
     { echo "32-bit toolchain missing: install gcc-multilib and g++-multilib" >&2; exit 1; }
 
 SCENES="clear build:use-vbo=true build:use-vbo=false texture:texture-filter=nearest texture:texture-filter=linear shading:shading=gouraud"
-INCLUDES="-I$ROOT/apps/fxGLMark/tests/host/stubs -I$ROOT/apps/fxGLMark/src -I$ROOT/lib/fxOGL/include -I$ROOT/lib/fxOGL/src"
+INCLUDES="-I$ROOT/tests/host/stubs -I$ROOT/src -I$FXOGL/include -I$FXOGL/src"
 # -Os matches the fx-CG50 build; -ffp-contract=off keeps results bit-exact.
 FLAGS="-m32 -msoft-float -mno-80387 -Os -g -ffp-contract=off -std=c++20"
 
 echo "Building soft-float profile binary in $OUT"
 gcc -m32 -O2 -msse2 -mfpmath=sse -fno-builtin -c "$HERE/softfloat_shim.c" -o "$OUT/softfloat_shim.o"
-for source in "$ROOT"/lib/fxOGL/src/gles/*.cpp "$ROOT"/lib/fxOGL/src/gfx/*.cpp \
-              "$ROOT/apps/fxGLMark/src/glmark2/glmark2.cpp" "$HERE/scenes.cpp"; do
+for source in "$FXOGL"/src/gles/*.cpp "$FXOGL"/src/gfx/*.cpp \
+              "$ROOT/src/glmark2/glmark2.cpp" "$HERE/scenes.cpp"; do
     g++ $FLAGS $INCLUDES -c "$source" -o "$OUT/$(basename "$source" .cpp).o" &
 done
 wait
