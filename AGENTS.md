@@ -27,3 +27,13 @@ fxGLMark is a native Casio fx-CG50 benchmark application for the fxOGL software 
 - Run host tests and golden-frame/regression checks, then build with fxSDK/Gint. Host performance numbers are not calculator performance numbers.
 - On-device benchmark runs must record calculator model, firmware, application build/commit, workload preset, renderer settings, warm-up, per-test duration, and raw CSV. Avoid comparing scores across different devices or presets without normalization and documented methodology.
 - Preserve the README warning: fxGLMark is not upstream Linux/EGL glmark2, and its scores are not directly comparable to desktop/mobile glmark2.
+
+## Regular upstream and dependency review
+
+This benchmark application depends on the sibling fxOGL renderer and adapts glmark2 workload concepts.
+- At the start of work touching an integration, check the authoritative upstream repository, supported development branch, recent commits, tags/releases, changelog, and relevant security advisories.
+- While the integration remains active, repeat this review at least monthly and before releases or major integration milestones. Record the review date, exact upstream refs/versions, relevant changes, and whether each was adopted, deferred, or rejected with a reason.
+- Check for upstream fixes to known local issues, API/ABI changes, compatibility breaks, and security fixes. Do not assume a locally pinned version is current merely because it builds.
+- Compare changes before adopting them. Prefer narrow, reproducible updates or backports over blind merges. Preserve local modifications, patch provenance, hashes, attribution, and license notices.
+- Run the upstream component's applicable tests and this repository's integration tests after updates. Keep version pins when a newer revision is not yet validated, and explain why.
+- Contribute generally useful fixes to the project that owns the defect when appropriate; link the upstream issue, PR, or commit in the local progress/handoff record.
